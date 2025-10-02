@@ -1,15 +1,17 @@
 import { useRef } from "react";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { servicesData } from "../constants";
+import { servicesData } from "../constants"; // make sure this is updated with the new data
 import { useMediaQuery } from "react-responsive";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+
 const Services = () => {
-  const text = `I build secure, high-performance full-stack apps
-    with smooth UX to drive growth 
-    not headaches.`;
+  // Updated, client-focused Hero text
+  const text = `I build modern, interactive, and responsive websites with React, Tailwind & GSAP — designed to engage users and grow your brand.`;
+
   const serviceRefs = useRef([]);
-  const isDesktop = useMediaQuery({ minWidth: "48rem" }); //768px
+  const isDesktop = useMediaQuery({ minWidth: "48rem" }); // 768px
+
   useGSAP(() => {
     serviceRefs.current.forEach((el) => {
       if (!el) return;
@@ -25,6 +27,7 @@ const Services = () => {
       });
     });
   }, []);
+
   return (
     <section id="services" className="min-h-screen bg-black rounded-t-4xl">
       <AnimatedHeaderSection
@@ -34,6 +37,7 @@ const Services = () => {
         textColor={"text-white"}
         withScrollTrigger={true}
       />
+
       {servicesData.map((service, index) => (
         <div
           ref={(el) => (serviceRefs.current[index] = el)}
@@ -54,6 +58,7 @@ const Services = () => {
               <p className="text-xl leading-relaxed tracking-widest lg:text-2xl text-white/60 text-pretty">
                 {service.description}
               </p>
+
               <div className="flex flex-col gap-2 text-2xl sm:gap-4 lg:text-3xl text-white/80">
                 {service.items.map((item, itemIndex) => (
                   <div key={`item-${index}-${itemIndex}`}>

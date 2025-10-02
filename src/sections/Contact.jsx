@@ -46,14 +46,14 @@ const Contact = () => {
               <h2>E-mail</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <p className="text-xl tracking-wider lowercase md:text-2xl lg:text-3xl">
-                atharvsabale619@gmail.com
+                suzkhan135@gmail.com
               </p>
             </div>
             <div className="social-link">
               <h2>Phone</h2>
               <div className="w-full h-px my-2 bg-white/30" />
               <p className="text-xl lowercase md:text-2xl lg:text-3xl">
-                9359195760
+                9226888986
               </p>
             </div>
             <div className="social-link">
@@ -63,8 +63,10 @@ const Contact = () => {
                 {socials.map((social, index) => (
                   <a
                     key={index}
-                    href={social.href}
-                    className="text-xs leading-loose tracking-wides uppercase md:text-sm hover:text-white/80 transition-colors duration-200"
+                    href={social.link}
+                    target="_blank" // opens in new tab
+                    rel="noopener noreferrer" // for security
+                    className="text-xs leading-loose tracking-wides uppercase md:text-sm cursor-pointer hover:text-white/80 transition-colors duration-200"
                   >
                     {"{ "}
                     {social.name}
@@ -76,7 +78,11 @@ const Contact = () => {
           </div>
         </div>
       </div>
-      <Marquee items={items} className="text-white bg-transparent" />
+      <Marquee
+        items={items}
+        className="text-white bg-transparent overflow-hidden whitespace-nowrap"
+        itemClassName="mr-12" // add spacing between items
+      />
     </section>
   );
 };

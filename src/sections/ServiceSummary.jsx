@@ -2,6 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
+
 const ServiceSummary = () => {
   useGSAP(() => {
     gsap.to("#title-service-1", {
@@ -33,31 +34,35 @@ const ServiceSummary = () => {
       },
     });
   });
+
   return (
     <section className="mt-20 overflow-hidden font-light leading-snug text-center mb-42 contact-text-responsive">
       <div id="title-service-1">
-        <p>Architucture</p>
+        <p>UI / UX Design</p>
       </div>
+
       <div
         id="title-service-2"
         className="flex items-center justify-center gap-3 translate-x-16"
       >
-        <p className="font-normal">Development</p>
+        <p className="font-normal">Frontend</p>
         <div className="w-10 h-1 md:w-32 bg-gold" />
-        <p>Deployment</p>
+        <p>Development</p>
       </div>
+
       <div
         id="title-service-3"
         className="flex items-center justify-center gap-3 -translate-x-48"
       >
-        <p>APIs</p>
+        <p>Animations</p>
         <div className="w-10 h-1 md:w-32 bg-gold" />
-        <p className="italic">Frontends</p>
+        <p className="italic">Interactivity</p>
         <div className="w-10 h-1 md:w-32 bg-gold" />
-        <p>Scalability</p>
+        <p>3D</p>
       </div>
+
       <div id="title-service-4" className="translate-x-48">
-        <p>Databases</p>
+        <p>Deployment & Optimization</p>
       </div>
     </section>
   );

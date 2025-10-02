@@ -5,15 +5,19 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 const About = () => {
-  const text = `Passionate about clean architecture
-    I build scalable, high-performance solutions
-    from prototype to production`;
-  const aboutText = `I’m Atharv Sabale, a passionate Software Engineer. 
-Right now, I’m focused on:
-🧠 Mastering Full-Stack Engineering – React, Node.js, Express, MongoDB, and beyond
-⚙️ Learning DevOps essentials – CI/CD, Docker, Linux servers, automation pipelines
-🔗 Exploring Blockchain fundamentals – smart contracts, decentralized logic, Web3 concepts`;
+  // Short, client-friendly intro
+  const text = `I create interactive, responsive websites that engage users and elevate brands.`;
+
+  // Condensed About description
+  const aboutText = `Hi, I’m Sufiyan Khan, a Frontend Developer & Software Engineer.
+I build dynamic websites using React, Tailwind CSS, and GSAP.
+⚡ Delivered projects like K72 Creatives, Go3D, and MotionRefokus with smooth animations and optimized layouts.
+🎨 Crafting clean UI/UX designs for seamless user experiences.
+💻 Exploring Full-Stack development – Node.js, Express.js, MongoDB
+🔗 Leveraging AI to deliver interactive web solutions`;
+
   const imgRef = useRef(null);
+
   useGSAP(() => {
     gsap.to("#about", {
       scale: 0.95,
@@ -37,22 +41,27 @@ Right now, I’m focused on:
       scrollTrigger: { trigger: imgRef.current },
     });
   });
+
   return (
     <section id="about" className="min-h-screen bg-black rounded-b-4xl">
       <AnimatedHeaderSection
-        subTitle={"Cod with purpose, Built to scale"}
+        subTitle={"Code with purpose, Built to scale"}
         title={"About"}
         text={text}
         textColor={"text-white"}
         withScrollTrigger={true}
       />
+
       <div className="flex flex-col items-center justify-between gap-16 px-10 pb-16 text-xl font-light tracking-wide lg:flex-row md:text-2xl lg:text-3xl text-white/60">
+        {/* Profile Image */}
         <img
           ref={imgRef}
-          src="images/man.jpg"
-          alt="man"
+          src="images/main.jpg"
+          alt="Sufiyan Khan"
           className="w-md rounded-3xl"
         />
+
+        {/* Animated text lines */}
         <AnimatedTextLines text={aboutText} className={"w-full"} />
       </div>
     </section>

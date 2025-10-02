@@ -111,6 +111,7 @@ body {
   color: black;
   scroll-behavior: smooth;
   overflow-x: hidden;
+  overflow-y: hidden;
   font-family: var(--font-amiamie);
 }
 

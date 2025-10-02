@@ -3,22 +3,41 @@ import { Planet } from "../components/Planet";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
+
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
- const text = (
-  <>
-    I help growing <span style={{ backgroundColor: "#FFD6BA" }}  className="text-white px-3 py-1 rounded-full inline-block">brands</span> and <span style={{ backgroundColor: "#FFAAAA" }}   className="bg-blue-600 text-white px-3 py-1 rounded-full inline-block" >startups</span> gain an unfair advantage through premium results driven{" "}
-    <span style={{ backgroundColor: "#56DFCF" }} className=" text-white px-3 py-1 rounded-full inline-block">
-      webs/apps
-    </span>
-  </>
-);
+
+  const text = (
+    <>
+      I craft{" "}
+      <span
+        style={{ backgroundColor: "#FFD6BA" }}
+        className="text-white px-3 py-1 rounded-full inline-block"
+      >
+        interactive
+      </span>{" "}
+      and{" "}
+      <span
+        style={{ backgroundColor: "#FFAAAA" }}
+        className="bg-blue-600 text-white px-3 py-1 rounded-full inline-block"
+      >
+        responsive
+      </span>{" "}
+      <span
+        style={{ backgroundColor: "#56DFCF" }}
+        className=" text-white px-3 py-1 rounded-full inline-block"
+      >
+        websites
+      </span>{" "}
+      using React, Tailwind & GSAP to help brands and startups stand out online.
+    </>
+  );
 
   return (
     <section id="home" className="flex flex-col justify-end min-h-screen">
       <AnimatedHeaderSection
-        subTitle={"You know the business. And I know the chemistry."}
-        title={"Atharv sabale"}
+        subTitle={"Frontend Developer | UI/UX Enthusiast"}
+        title={"Sufiyan Khan"}
         text={text}
         textColor={"text-black"}
       />

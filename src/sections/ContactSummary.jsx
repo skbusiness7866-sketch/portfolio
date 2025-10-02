@@ -38,7 +38,7 @@ const ContactSummary = () => {
       ref={containerRef}
       className="flex flex-col items-center justify-between min-h-screen gap-12 mt-16"
     >
-      <Marquee items={items} />
+      <Marquee items={items} itemClassName="inline-block mr-10" />
       <div className="overflow-hidden font-light text-center contact-text-responsive">
         <p>
           “ Let’s build a <br />
@@ -50,9 +50,11 @@ const ContactSummary = () => {
       <Marquee
         items={items2}
         reverse={true}
-        className="text-black bg-transparent border-y-2"
+        className="text-black bg-transparent border-y-2 overflow-hidden"
         iconClassName="stroke-gold stroke-2 text-primary"
+        itemClassName="inline-block mr-20 flex-shrink-0" // prevents shrinking
         icon="material-symbols-light:square"
+        containerClassName="flex flex-nowrap" // prevent wrapping
       />
     </section>
   );

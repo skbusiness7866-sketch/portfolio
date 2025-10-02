@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react/dist/iconify.js";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { projects } from "../constants";
+import { projects } from "../constants"; // Make sure your projects array matches your resume
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -8,11 +8,8 @@ import { useGSAP } from "@gsap/react";
 const Works = () => {
   const overlayRefs = useRef([]);
   const previewRef = useRef(null);
-
   const [currentIndex, setCurrentIndex] = useState(null);
-  const text = `Featured projects that have been meticulously
-    crafted with passion to drive
-    results and impact.`;
+  const text = `Showcasing my frontend projects built with React, Tailwind CSS, and GSAP for interactive and responsive experiences.`;
 
   const mouse = useRef({ x: 0, y: 0 });
   const moveX = useRef(null);
@@ -35,25 +32,20 @@ const Works = () => {
       duration: 1,
       stagger: 0.3,
       ease: "back.out",
-      scrollTrigger: {
-        trigger: "#project",
-      },
+      scrollTrigger: { trigger: "#project" },
     });
   }, []);
 
   const handleMouseEnter = (index) => {
     if (window.innerWidth < 768) return;
     setCurrentIndex(index);
-
     const el = overlayRefs.current[index];
     if (!el) return;
 
     gsap.killTweensOf(el);
     gsap.fromTo(
       el,
-      {
-        clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-      },
+      { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
       {
         clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
         duration: 0.15,
@@ -72,7 +64,6 @@ const Works = () => {
   const handleMouseLeave = (index) => {
     if (window.innerWidth < 768) return;
     setCurrentIndex(null);
-
     const el = overlayRefs.current[index];
     if (!el) return;
 
@@ -82,7 +73,6 @@ const Works = () => {
       duration: 0.2,
       ease: "power2.in",
     });
-
     gsap.to(previewRef.current, {
       opacity: 0,
       scale: 0.95,
@@ -100,7 +90,7 @@ const Works = () => {
   };
 
   return (
-    <section id="work" className="flex flex-col min-h-screen">
+    <section id="work" className="flex flex-col min-h-screen bg-white">
       <AnimatedHeaderSection
         subTitle={"Logic meets Aesthetics, Seamlessly"}
         title={"Works"}
@@ -108,19 +98,23 @@ const Works = () => {
         textColor={"text-black"}
         withScrollTrigger={true}
       />
+
       <div
         className="relative flex flex-col font-light"
         onMouseMove={handleMouseMove}
       >
         {projects.map((project, index) => (
-          <div
+          <a
             key={project.id}
             id="project"
-            className="relative flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
+            href={project.liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative flex flex-col gap-2 py-5 cursor-pointer group md:gap-0"
             onMouseEnter={() => handleMouseEnter(index)}
             onMouseLeave={() => handleMouseLeave(index)}
           >
-            {/* overlay */}
+            {/* Overlay */}
             <div
               ref={(el) => {
                 overlayRefs.current[index] = el;
@@ -128,17 +122,24 @@ const Works = () => {
               className="absolute inset-0 hidden md:block duration-200 bg-black -z-10 clip-path"
             />
 
-            {/* title */}
+            {/* Title + Icon */}
             <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-white">
-              <h2 className="lg:text-[32px] text-[26px] leading-none">
-                {project.name}
-              </h2>
+              <div>
+                <h2 className="lg:text-[32px] text-[26px] leading-nonemb-2">
+                  {project.name}
+                </h2>
+                <p className="text-sm md:text-base text-gray-500 md:group-hover:text-white/70">
+                  {project.tagline}
+                </p>
+              </div>
               <Icon icon="lucide:arrow-up-right" className="md:size-6 size-5" />
             </div>
-            {/* divider */}
-            <div className="w-full h-0.5 bg-black/80" />
-            {/* framework */}
-            <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
+
+            {/* Divider */}
+            <div className="w-full h-px bg-black/80" />
+
+            {/* Frameworks */}
+            <div className="flex px-10 text-xs leading-loose uppercase transition-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
               {project.frameworks.map((framework) => (
                 <p
                   key={framework.id}
@@ -148,25 +149,27 @@ const Works = () => {
                 </p>
               ))}
             </div>
-            {/* mobile preview image */}
+
+            {/* Mobile Preview */}
             <div className="relative flex items-center justify-center px-10 md:hidden h-[400px]">
               <img
                 src={project.bgImage}
-                alt={`${project.name}-bg-image`}
+                alt={`${project.name}-bg`}
                 className="object-cover w-full h-full rounded-md brightness-50"
               />
               <img
                 src={project.image}
-                alt={`${project.name}-image`}
+                alt={project.name}
                 className="absolute bg-center px-14 rounded-xl"
               />
             </div>
-          </div>
+          </a>
         ))}
-        {/* desktop Flaoting preview image */}
+
+        {/* Desktop Floating Preview */}
         <div
           ref={previewRef}
-          className="fixed -top-2/6 left-0 z-50 overflow-hidden border-8 border-black pointer-events-none w-[960px] md:block hidden opacity-0"
+          className="fixed -top-2/6 left-0 z-50 overflow-hidden border-8 border-black pointer-events-none w-[900px] md:block hidden opacity-0"
         >
           {currentIndex !== null && (
             <img
